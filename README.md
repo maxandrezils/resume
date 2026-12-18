@@ -13,7 +13,7 @@ Tool versions are managed with [mise](https://mise.jdx.dev) (`mise install`); th
 | `pnpm build`   | Build the site to `dist/`               |
 | `pnpm preview` | Preview the production build locally    |
 
-The site is served under `/resume`, so local URLs are `http://localhost:4321/resume/`.
+Locally the site is served at `http://localhost:4321/`. The `/resume` base path only applies to production builds (`pnpm build` / `pnpm preview`, which serves `http://localhost:4321/resume/`).
 
 ## Hosting on GitHub Pages
 
@@ -26,7 +26,7 @@ The repo includes a workflow (`.github/workflows/deploy.yml`) that builds and de
 
 ### Configuration
 
-`astro.config.mjs` sets `site` and `base` for GitHub Pages:
+`astro.config.mjs` sets `site` and `base` (build only) for GitHub Pages:
 
 - Project site (`https://<username>.github.io/<repo>/`): `site: "https://<username>.github.io"`, `base: "/<repo>"`.
 - User site (repo named `<username>.github.io`): `site: "https://<username>.github.io"` and remove `base`.
