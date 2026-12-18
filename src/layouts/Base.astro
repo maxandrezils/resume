@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{title}</title>
+        <script is:inline>
+            document.documentElement.classList.toggle(
+                "dark",
+                localStorage.getItem("theme") === "dark" ||
+                    (!localStorage.getItem("theme") &&
+                        matchMedia("(prefers-color-scheme: dark)").matches),
+            );
+        </script>
+    </head>
+    <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-200 print:bg-white">
+        <slot />
+    </body>
+</html>

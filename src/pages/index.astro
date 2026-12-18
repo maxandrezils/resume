@@ -1,8 +1,21 @@
 ---
+import { getCollection } from "astro:content";
 import "../styles/global.css";
 
 const name = "Max-Andre Zils";
 const title = "Senior QA Engineer / SDET";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const caseStudies = (await getCollection("case-studies")).map((study) => ({
+    label: study.data.title,
+    href: `${base}/case-studies/${study.id}/`,
+    external: false,
+}));
+
+const menuItems = [
+    { label: "D20", href: "https://maxandrezils.github.io/d20", external: true },
+    ...caseStudies,
+];
 
 const skills = {
     "Test Automation": ["Playwright", "Cypress", "Selenium", "Appium"],
@@ -142,12 +155,52 @@ const certifications = ["ICAgile Certified Professional – Agile Testing"];
             <span class="dark:hidden">🌙 Dark</span>
             <span class="hidden dark:inline">☀️ Light</span>
         </button>
+        <button
+            id="hamburger"
+            type="button"
+            aria-label="Menu"
+            class="fixed left-4 top-4 cursor-pointer rounded-full bg-white px-3 py-2 shadow dark:bg-slate-800 print:hidden"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="h-4 w-4"
+                aria-hidden="true"
+            >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+        <nav
+            id="menu"
+            aria-label="Menu"
+            class="fixed left-4 top-14 hidden min-w-40 rounded-lg bg-white py-1 text-sm shadow dark:bg-slate-800 print:hidden"
+        >
+            {menuItems.map((item) => (
+                <a
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    class="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700"
+                >
+                    {item.label}{item.external && " ↗"}
+                </a>
+            ))}
+        </nav>
         <main class="mx-auto my-8 max-w-4xl bg-white p-8 shadow dark:bg-slate-900 print:my-0 print:max-w-none print:p-0 print:shadow-none">
             <header class="border-b-2 border-slate-800 dark:border-slate-300 pb-4">
                 <h1 class="text-3xl font-bold">{name}</h1>
-                <p class="text-lg text-slate-600 dark:text-slate-400">{title}</p>
+                <p class="text-lg text-slate-600 dark:text-slate-400">
+                    {title}
+                </p>
                 <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                    Cape Town, South Africa · linkedin.com/in/maxandrezils
+                    Cape Town, South Africa ·{" "}
+                    <a href="https://linkedin.com/in/maxandrezils">
+                        linkedin.com/in/maxandrezils
+                    </a>
                 </p>
             </header>
 
@@ -178,7 +231,9 @@ const certifications = ["ICAgile Certified Professional – Agile Testing"];
                             <div class="mb-3 text-sm">
                                 <h3 class="font-semibold">{e.name}</h3>
                                 <p>{e.detail}</p>
-                                <p class="text-slate-500 dark:text-slate-400">{e.period}</p>
+                                <p class="text-slate-500 dark:text-slate-400">
+                                    {e.period}
+                                </p>
                             </div>
                         ))}
                     </section>
@@ -241,6 +296,20 @@ const certifications = ["ICAgile Certified Professional – Agile Testing"];
                         document.documentElement.classList.toggle("dark");
                     localStorage.setItem("theme", dark ? "dark" : "light");
                 });
+
+            const menu = document.getElementById("menu");
+            const hamburger = document.getElementById("hamburger");
+            hamburger?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                menu?.classList.toggle("hidden");
+            });
+            document.addEventListener("click", (e) => {
+                if (!menu?.contains(e.target as Node))
+                    menu?.classList.add("hidden");
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") menu?.classList.add("hidden");
+            });
 
             let wasDark = false;
             window.addEventListener("beforeprint", () => {
