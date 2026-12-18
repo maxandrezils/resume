@@ -1,0 +1,6 @@
+[tools]
+biome = "latest"
+"npm:@devcontainers/cli" = "latest"
+node = "lts"
+pnpm = "latest"
+"npm:opencode-ai" = { version = "latest", allow_builds = ["opencode-ai"] }
