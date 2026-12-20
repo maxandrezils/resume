@@ -1,4 +1,5 @@
 ---
+
 title: "Contract Testing for Mocroservices"
 role: Senior QA Engineer / SDET
 summary: Why contract testing is important when running microservices,especially in the age of AI.
@@ -11,7 +12,6 @@ summary: Why contract testing is important when running microservices,especially
 Contract testing is becoming more important, not less, in the age of AI—both as a guardrail for AI-generated code and as a way to keep AI agents and tool integrations from silently breaking APIs.
 
 Traditional contract testing verifies that a consumer and provider agree on request/response shapes without spinning up slow, shared staging environments. AI changes that loop on both sides: AI helps generate and maintain contracts, and AI-built systems create new boundaries that need contracts.
-
 
 ### Where AI helps contract testing
 

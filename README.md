@@ -6,12 +6,12 @@ A static resume website built with [Astro](https://astro.build) and [Tailwind CS
 
 Tool versions are managed with [mise](https://mise.jdx.dev) (`mise install`); the package manager is pnpm.
 
-| Command        | Action                                  |
-| -------------- | --------------------------------------- |
-| `pnpm install` | Install dependencies                    |
-| `pnpm dev`     | Start the dev server                    |
-| `pnpm build`   | Build the site to `dist/`               |
-| `pnpm preview` | Preview the production build locally    |
+| Command        | Action                               |
+| -------------- | ------------------------------------ |
+| `pnpm install` | Install dependencies                 |
+| `pnpm dev`     | Start the dev server                 |
+| `pnpm build`   | Build the site to `dist/`            |
+| `pnpm preview` | Preview the production build locally |
 
 Locally the site is served at `http://localhost:4321/`. The `/resume` base path only applies to production builds (`pnpm build` / `pnpm preview`, which serves `http://localhost:4321/resume/`).
 

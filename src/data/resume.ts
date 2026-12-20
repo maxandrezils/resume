@@ -1,20 +1,20 @@
 export type Experience = {
-    role: string;
-    company: string;
-    period: string;
-    location?: string;
-    bullets?: string[];
-};
+    role: string
+    company: string
+    period: string
+    location?: string
+    bullets?: string[]
+}
 
-export const name = "Max-Andre Zils";
-export const title = "Senior QA Engineer / SDET";
+export const name = "Max-Andre Zils"
+export const title = "Senior QA Engineer / SDET"
 
 export const skills = {
     "Test Automation": ["Playwright", "Cypress", "Selenium", "Appium"],
     Languages: ["TypeScript", "Python", "Java", "SQL"],
     "API & Performance": ["Postman", "REST Assured", "k6", "JMeter"],
     "CI/CD & Tooling": ["GitHub Actions", "Docker", "Jenkins", "Jira"],
-};
+}
 
 export const experience: Experience[] = [
     {
@@ -96,10 +96,10 @@ export const experience: Experience[] = [
             "Provided one-to-one support to students in HTML, CSS, JavaScript, PHP, Racket, C and Java.",
         ],
     },
-];
+]
 
 export const summary =
-    "As a Senior QA Engineer at Lalu, I collaborate with developers and product owners to ensure the quality and reliability of the software solutions we deliver to our clients. I have over 6 years of experience in automated testing of web applications and APIs, using tools such as Playwright, Pytest, RobotFramework, and Jira I am passionate about solving technical challenges and learning new skills. I have completed multiple online courses and certifications in web development, SQL, and Test Automation frameworks like Playwright, and I am always eager to explore new technologies and frameworks. My goal is to contribute to the innovation and excellence of the software industry.";
+    "As a Senior QA Engineer at Lalu, I collaborate with developers and product owners to ensure the quality and reliability of the software solutions we deliver to our clients. I have over 6 years of experience in automated testing of web applications and APIs, using tools such as Playwright, Pytest, RobotFramework, and Jira I am passionate about solving technical challenges and learning new skills. I have completed multiple online courses and certifications in web development, SQL, and Test Automation frameworks like Playwright, and I am always eager to explore new technologies and frameworks. My goal is to contribute to the innovation and excellence of the software industry."
 
 export const education = [
     {
@@ -112,6 +112,6 @@ export const education = [
         detail: "Code School",
         period: "2017",
     },
-];
+]
 
-export const certifications = ["ICAgile Certified Professional – Agile Testing"];
+export const certifications = ["ICAgile Certified Professional – Agile Testing"]

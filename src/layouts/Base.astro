@@ -1,20 +1,24 @@
 ---
-import { getCollection } from "astro:content";
-import "@styles/global.css";
+import { getCollection } from "astro:content"
+import "@styles/global.css"
 
-const { title } = Astro.props;
+const { title } = Astro.props
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
 const caseStudies = (await getCollection("case-studies")).map((study) => ({
     label: study.data.title,
     href: `${base}/case-studies/${study.id}/`,
     external: false,
-}));
+}))
 
 const menuItems = [
-    { label: "D20", href: "https://maxandrezils.github.io/d20", external: true },
+    {
+        label: "D20",
+        href: "https://maxandrezils.github.io/d20",
+        external: true,
+    },
     ...caseStudies,
-];
+]
 ---
 
 <!doctype html>

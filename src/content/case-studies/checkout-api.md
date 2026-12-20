@@ -1,30 +1,22 @@
 ---
+
 title: "Demo: Checkout API Quality Strategy"
 role: Senior QA Engineer / SDET
 period: Demo project
 summary: Illustrative case study (synthetic data) showing how a checkout service was protected with contract tests, a layered automation suite and CI quality gates.
 stack: [Playwright, TypeScript, Pact, k6, GitHub Actions]
 architecture:
-  nodes: [Web App, API Gateway, Checkout Service, Payments Provider]
-  caption: Contract tests guard each service boundary; E2E tests cover the full path.
+nodes: [Web App, API Gateway, Checkout Service, Payments Provider]
+caption: Contract tests guard each service boundary; E2E tests cover the full path.
 contractDiff:
-  file: openapi/checkout.yaml
-  lines:
-    - " /orders:"
-    - "   post:"
-    - "     requestBody:"
-    - "       required: [items, currency]"
-    - "-      required: [items]"
-    - "+      required: [items, currency]"
-    - "-    currency: { type: string }"
-    - "+    currency: { type: string, enum: [ZAR, USD, EUR] }"
-    - "+    couponCode: { type: string, nullable: true }"
+file: openapi/checkout.yaml
+lines: - " /orders:" - " post:" - " requestBody:" - " required: [items, currency]" - "- required: [items]" - "+ required: [items, currency]" - "- currency: { type: string }" - "+ currency: { type: string, enum: [ZAR, USD, EUR] }" - "+ couponCode: { type: string, nullable: true }"
 testReport:
-  passed: 248
-  failed: 2
-  skipped: 6
-  coverage: 87
-  durationSeconds: 412
+passed: 248
+failed: 2
+skipped: 6
+coverage: 87
+durationSeconds: 412
 ---
 
 ## Context
