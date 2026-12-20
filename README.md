@@ -2,6 +2,8 @@
 
 A static resume website built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). It has a dark mode toggle (remembers your choice, defaults to your system setting) and prints in a light theme.
 
+See the [docs folder](./docs/README.md) for guides on running, updating and managing the project.
+
 ## Development
 
 Tool versions are managed with [mise](https://mise.jdx.dev) (`mise install`); the package manager is pnpm.
