@@ -17,7 +17,7 @@ After saving, the dev server reloads automatically. Run `pnpm format` before com
 
 ## Case studies
 
-Case studies are Markdown files in `src/content/case-studies/`. Each file's name (without `.md`) becomes its URL: `src/content/case-studies/checkout-api.md` → `/case-studies/checkout-api/`. They are also added to the navigation menu automatically.
+Case studies are Markdown files in `src/content/case-studies/`. Each file's name (without `.md`) becomes its URL: `src/content/case-studies/qa-api-lab.md` → `/case-studies/qa-api-lab/`. They are also added to the navigation menu automatically, labelled with the `title` field.
 
 Each file must include the frontmatter defined in `src/content.config.ts`:
 
@@ -47,6 +47,7 @@ testReport:
 ```
 
 - `contractDiff.lines` is a list of strings, each starting with a space (unchanged), `-` (removed) or `+` (added) to indicate how the line is styled.
+- **Write nested frontmatter (objects and lists) in flow style on a single line**, e.g. `architecture: { nodes: [A, B], caption: "..." }`. Biome formats Markdown and collapses multi-line YAML in frontmatter into invalid YAML, which breaks `pnpm build`. After running `pnpm format`, run `pnpm build` to confirm the content still parses.
 - `architecture.nodes` drives the generated diagram; adding or removing a node resizes it.
 - `testReport` drives the summary stats (totals and percentages are computed).
 - If you make fields optional in the schema, update the template `src/pages/case-studies/[id].astro` to match.
