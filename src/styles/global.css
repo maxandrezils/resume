@@ -3,6 +3,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @page {
-  size: A4;
-  margin: 12mm;
+    size: A4;
+    margin: 12mm;
 }

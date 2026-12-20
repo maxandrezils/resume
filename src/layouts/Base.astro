@@ -1,0 +1,118 @@
+---
+import { getCollection } from "astro:content"
+import "@styles/global.css"
+
+const { title } = Astro.props
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "")
+const caseStudies = (await getCollection("case-studies")).map((study) => ({
+    label: study.data.title,
+    href: `${base}/case-studies/${study.id}/`,
+    external: false,
+}))
+
+const menuItems = [
+    {
+        label: "D20",
+        href: "https://maxandrezils.github.io/d20",
+        external: true,
+    },
+    ...caseStudies,
+]
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{title}</title>
+        <script is:inline>
+            document.documentElement.classList.toggle(
+                "dark",
+                localStorage.getItem("theme") === "dark" ||
+                    (!localStorage.getItem("theme") &&
+                        matchMedia("(prefers-color-scheme: dark)").matches),
+            );
+        </script>
+    </head>
+    <body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-200 print:bg-white">
+        <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="fixed right-4 top-4 cursor-pointer rounded-full bg-white px-3 py-1 text-sm shadow dark:bg-slate-800 print:hidden"
+        >
+            <span class="dark:hidden">🌙 Dark</span>
+            <span class="hidden dark:inline">☀️ Light</span>
+        </button>
+        <button
+            id="hamburger"
+            type="button"
+            aria-label="Menu"
+            class="fixed left-4 top-4 cursor-pointer rounded-full bg-white px-3 py-2 shadow dark:bg-slate-800 print:hidden"
+        >
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                class="h-4 w-4"
+                aria-hidden="true"
+            >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+        <nav
+            id="menu"
+            aria-label="Menu"
+            class="fixed left-4 top-14 hidden min-w-40 rounded-lg bg-white py-1 text-sm shadow dark:bg-slate-800 print:hidden"
+        >
+            {menuItems.map((item) => (
+                <a
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    class="block px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700"
+                >
+                    {item.label}{item.external && " ↗"}
+                </a>
+            ))}
+        </nav>
+        <slot />
+        <script>
+            document
+                .getElementById("theme-toggle")
+                ?.addEventListener("click", () => {
+                    const dark =
+                        document.documentElement.classList.toggle("dark");
+                    localStorage.setItem("theme", dark ? "dark" : "light");
+                });
+
+            const menu = document.getElementById("menu");
+            const hamburger = document.getElementById("hamburger");
+            hamburger?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                menu?.classList.toggle("hidden");
+            });
+            document.addEventListener("click", (e) => {
+                if (!menu?.contains(e.target as Node))
+                    menu?.classList.add("hidden");
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") menu?.classList.add("hidden");
+            });
+
+            let wasDark = false;
+            window.addEventListener("beforeprint", () => {
+                wasDark = document.documentElement.classList.contains("dark");
+                document.documentElement.classList.remove("dark");
+            });
+            window.addEventListener("afterprint", () => {
+                document.documentElement.classList.toggle("dark", wasDark);
+            });
+        </script>
+    </body>
+</html>
