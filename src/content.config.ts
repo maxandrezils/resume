@@ -9,6 +9,7 @@ const caseStudies = defineCollection({
         role: z.string(),
         period: z.string(),
         summary: z.string(),
+        repo: z.string().url().optional(),
         stack: z.array(z.string()),
         architecture: z.object({
             nodes: z.array(z.string()),

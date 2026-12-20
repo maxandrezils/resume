@@ -27,6 +27,7 @@ title: Demo: Checkout API Quality Strategy
 role: Senior QA Engineer / SDET
 period: Demo project
 summary: Short description shown in listings.
+repo: https://github.com/<username>/<repo> # optional; shows a "View source on GitHub" link
 stack: [Playwright, TypeScript, Pact, k6, GitHub Actions]
 architecture:
   nodes: [Web App, API Gateway, Checkout Service, Payments Provider]

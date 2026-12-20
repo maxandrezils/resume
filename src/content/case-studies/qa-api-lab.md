@@ -4,6 +4,7 @@ title: "QA API Lab"
 role: Senior QA Engineer / SDET
 period: Portfolio project
 summary: A Fastify REST and GraphQL catalog API whose order flow depends on a payment authorization stub, protected by bidirectional OpenAPI 3.1 contract tests, security-negative and idempotency checks, and operation-level API coverage reporting.
+repo: https://github.com/maxandrezils/qa-api-lab
 stack: [Fastify, GraphQL, OpenAPI 3.1, Vitest, Ajv, Spectral, WireMock, GitHub Actions]
 architecture: { nodes: [Vitest Suite, Catalog API, Payment Stub, WireMock], caption: "Tests drive the Fastify REST and GraphQL API in-process via app.inject(). Order creation calls a payment stub (a local node:http stub or WireMock) whose request and response contract is shared between both implementations." }
 contractDiff: { file: openapi/catalog.yaml, lines: [" CreateOrder:", " type: object", " additionalProperties: false", " required: [productId, quantity, customerId]", " properties:", " productId:", " type: string", "+ minLength: 1", "+ maxLength: 64", " quantity:", " type: integer", "- minimum: 0", "+ minimum: 1", "+ maximum: 10", " customerId:", " type: string", "+ pattern: \"^cust-[A-Za-z0-9-]+$\"", "+ maxLength: 64"] }
