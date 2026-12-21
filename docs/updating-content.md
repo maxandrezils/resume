@@ -47,7 +47,8 @@ testReport:
 ---
 ```
 
-- `contractDiff.lines` is a list of strings, each starting with a space (unchanged), `-` (removed) or `+` (added) to indicate how the line is styled.
+- `contractDiff.lines` is a list of strings, each starting with a space (unchanged), `-` (removed) or `+` (added) to indicate how the line is styled. `contractDiff.title` is optional and overrides the default "Contract diff" heading (for example "Scenario data added").
+- `testReport.coverage` is optional. When omitted, the coverage percentage and bar are not rendered (useful for suites that do not collect coverage).
 - **Write nested frontmatter (objects and lists) in flow style on a single line**, e.g. `architecture: { nodes: [A, B], caption: "..." }`. Biome formats Markdown and collapses multi-line YAML in frontmatter into invalid YAML, which breaks `pnpm build`. After running `pnpm format`, run `pnpm build` to confirm the content still parses.
 - `architecture.nodes` drives the generated diagram; adding or removing a node resizes it.
 - `testReport` drives the summary stats (totals and percentages are computed).

@@ -16,6 +16,7 @@ const caseStudies = defineCollection({
             caption: z.string(),
         }),
         contractDiff: z.object({
+            title: z.string().optional(),
             file: z.string(),
             lines: z.array(z.string()),
         }),
@@ -23,7 +24,7 @@ const caseStudies = defineCollection({
             passed: z.number(),
             failed: z.number(),
             skipped: z.number(),
-            coverage: z.number(),
+            coverage: z.number().optional(),
             durationSeconds: z.number(),
         }),
     }),
